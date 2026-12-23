@@ -30,7 +30,7 @@ install.packages(c("ape", "tidyverse", "writexl"))
 3. Splits distances into intraspecific and interspecific values per species.
 4. Summarises each marker: mean, SD, min/max, and barcode gap (mean inter − mean intra).
 5. Runs a Wilcoxon rank-sum test (inter > intra) per marker and reports the two Mann–Whitney U values (`W_plus` = U for inter vs intra, `W_minus` = n_inter × n_intra − `W_plus`).
-6. Overlap analysis: for each species, counts the interspecific distances strictly smaller than that species' maximum intraspecific distance. Values equal to the maximum are not counted. Results are reported per species and pooled per marker (total overlapping values / total interspecific values).
+6. Overlap analysis: for each species, counts the interspecific distances smaller than or equal to that species' maximum intraspecific distance. Results are reported per species and pooled per marker (total overlapping values / total interspecific values).
 7. Pairwise Wilcoxon signed-rank tests between markers for intra, inter, and barcode gap. Intra and inter are matched on shared sequence pairs; barcode gap is matched by species.
 8. Composite score: each marker scores one win per significant pairwise comparison in the correct direction (smaller intra, larger inter, larger gap). A tie (p ≥ 0.05) gives no points to either marker. With 8 marker sets the maximum score is 7 + 7 + 7 = 21.
 9. Plots: distance boxplots, barcode gap, and overlap.
