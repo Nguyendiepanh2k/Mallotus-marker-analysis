@@ -88,7 +88,7 @@ per_species_vals <- setNames(
 
 intra_list <- lapply(per_species_vals, function(pv) unlist(lapply(pv, `[[`, "intra")))
 inter_list <- lapply(per_species_vals, function(pv) {  
-  v <- unlist(lapply(pv, `[[`, "inter"))  
+  v <- unlist(unname(lapply(pv, `[[`, "inter")))  
   v[!duplicated(names(v))]         
 }) 
 stopifnot(all(sapply(inter_list, function(v) !any(duplicated(names(v))))))
@@ -156,7 +156,7 @@ overlap_by_species <- do.call(rbind, lapply(marker_names, function(marker) {
     
     max_intra   <- max(intra_v, na.rm = TRUE)
     min_inter   <- min(inter_v, na.rm = TRUE)
-    ovlp_cnt    <- sum(inter_v < max_intra, na.rm = TRUE)
+    ovlp_cnt <- sum(inter_v <= max_intra, na.rm = TRUE)
     total_inter <- sum(!is.na(inter_v))
     
     data.frame(
@@ -166,7 +166,7 @@ overlap_by_species <- do.call(rbind, lapply(marker_names, function(marker) {
       n_inter        = length(inter_v),
       max_intra      = round(max_intra, 4),
       min_inter      = round(min_inter, 4),
-      overlap_exists = ifelse(min_inter < max_intra, "Yes", "No"),
+      overlap_exists = ifelse(min_inter <= max_intra, "Yes", "No"),
       overlap_count  = ovlp_cnt,
       total_inter    = total_inter,
       overlap_pct    = round(ovlp_cnt / total_inter * 100, 2)
